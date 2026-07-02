@@ -1,0 +1,59 @@
+@import '/vendor/filament/filament/resources/css/app.css';
+
+/* ── Polices (mêmes que le site public) ───────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&family=Archivo:wght@400;500;600&display=swap');
+
+/* ── Variables de marque ──────────────────────────────────── */
+:root {
+    --brand-or:       #C8A24A;
+    --brand-or-clair: #E3C878;
+    --brand-bleu:     #08457E;
+    --brand-nuit:     #071A33;
+}
+
+/* ── Corps : Instrument Sans (identique au site public) ───── */
+body,
+.fi-body {
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+}
+
+/* ── Titres de page : Fraunces ────────────────────────────── */
+.fi-header-heading,
+.fi-simple-page-header-heading,
+.fi-section-header-heading {
+    font-family: 'Fraunces', Georgia, serif;
+    letter-spacing: -0.02em;
+}
+
+/* ── Étiquettes des groupes de navigation : or ────────────── */
+.fi-sidebar-group-label {
+    color: var(--brand-or) !important;
+    font-family: 'Archivo', system-ui, sans-serif;
+    letter-spacing: 0.1em;
+}
+
+/* ── Bannière latérale : dégradé institutionnel ───────────── */
+.fi-sidebar-header {
+    background: linear-gradient(160deg, #0d4a86 0%, #071A33 100%) !important;
+    border-bottom-color: rgba(255,255,255,0.08) !important;
+}
+
+/* ── Badge nav actif : soulignement or ───────────────────── */
+.fi-sidebar-item-active .fi-sidebar-item-label {
+    font-weight: 600;
+}
+
+/* ── Topbar (si activée) ──────────────────────────────────── */
+.fi-topbar {
+    background: linear-gradient(90deg, #08457E, #071A33) !important;
+}
+
+/* ── Bouton d'action principal : or au survol ─────────────── */
+.fi-btn-color-primary:hover {
+    background-color: #0a5499 !important;
+}
+
+/* ── Widget cards : légère ombre institutionnelle ─────────── */
+.fi-wi-stats-overview-stat {
+    border-top: 3px solid var(--brand-or);
+}
