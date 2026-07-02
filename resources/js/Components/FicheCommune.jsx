@@ -43,7 +43,7 @@ export default function FicheCommune({ commune, onClose }) {
             }}>
 
                 {/* .modal-hd */}
-                <div style={{
+                <div className="modal-hd" style={{
                     background: 'linear-gradient(135deg,#08457E,#0a3360)',
                     color: '#fff', padding: '26px 28px', position: 'relative',
                 }}>
@@ -69,7 +69,7 @@ export default function FicheCommune({ commune, onClose }) {
                 </div>
 
                 {/* .modal-bd */}
-                <div style={{ padding: '26px 28px' }}>
+                <div className="modal-bd" style={{ padding: '26px 28px' }}>
 
                     {/* .maire-row */}
                     {maire && (
@@ -95,7 +95,7 @@ export default function FicheCommune({ commune, onClose }) {
 
                     {/* .stat-grid */}
                     {(commune.population || commune.foyers || commune.nb_conseillers || commune.nb_villages) && (
-                        <div style={{
+                        <div className="modal-stat-grid" style={{
                             display: 'grid', gridTemplateColumns: 'repeat(4,1fr)',
                             gap: '12px', marginBottom: '22px',
                         }}>
@@ -134,7 +134,7 @@ export default function FicheCommune({ commune, onClose }) {
 
                     {/* .two-col atouts + défis */}
                     {(commune.atouts?.length || commune.defis?.length) ? (
-                        <div style={{
+                        <div className="modal-atouts-grid" style={{
                             display: 'grid', gridTemplateColumns: '1fr 1fr',
                             gap: '18px', marginBottom: '22px',
                         }}>
@@ -157,7 +157,7 @@ export default function FicheCommune({ commune, onClose }) {
                 </div>
 
                 {/* .modal-ft */}
-                <div style={{
+                <div className="modal-ft" style={{
                     display: 'flex', gap: '12px', flexWrap: 'wrap',
                     padding: '20px 28px', borderTop: '1px solid #E2E9F1', background: '#fafcfe',
                 }}>

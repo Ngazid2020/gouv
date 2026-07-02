@@ -37,7 +37,7 @@ export default function PublicLayout({ children, title }) {
                         <LogoSVG size={46} id="hdr" />
                         <div>
                             <strong className="font-serif text-[1.06rem] text-bleu-ng block leading-tight">Gouvernorat de Ngazidja</strong>
-                            <span className="font-label text-[0.62rem] tracking-[.22em] uppercase text-gris">Île Autonome · Grande Comore</span>
+                            <span className="font-label text-[0.62rem] tracking-[.22em] uppercase text-gris hidden sm:block">Île Autonome · Grande Comore</span>
                         </div>
                     </Link>
 
@@ -59,6 +59,15 @@ export default function PublicLayout({ children, title }) {
                                 </Link>
                             );
                         })}
+                        <a
+                            href="/admin"
+                            className="ml-3 inline-flex items-center gap-1.5 font-label text-[0.78rem] uppercase tracking-wider font-semibold px-3.5 py-2 rounded-full bg-bleu-ng text-white hover:bg-bleu-nuit transition-colors"
+                        >
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                            Admin
+                        </a>
                     </nav>
 
                     {/* Mobile burger */}
@@ -86,6 +95,16 @@ export default function PublicLayout({ children, title }) {
                                 {label}
                             </Link>
                         ))}
+                        <a
+                            href="/admin"
+                            onClick={() => setOpen(false)}
+                            className="mt-3 flex items-center gap-2 px-3 py-3 rounded-[12px] bg-bleu-ng text-white font-semibold text-[0.92rem]"
+                        >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                            Espace Administration
+                        </a>
                     </div>
                 )}
             </header>

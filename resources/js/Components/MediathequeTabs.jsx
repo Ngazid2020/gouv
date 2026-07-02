@@ -63,7 +63,7 @@ export default function MediathequeTabs({ medias }) {
             `}</style>
 
             {/* ── Onglets underline (maquette exacte) ── */}
-            <div style={{ display: 'flex', gap: '6px', borderBottom: '1px solid #E2E9F1', marginBottom: '30px', flexWrap: 'wrap' }}>
+            <div className="tabs-bar" style={{ display: 'flex', gap: '6px', borderBottom: '1px solid #E2E9F1', marginBottom: '30px' }}>
                 {TABS.map(t => {
                     const count = (medias?.[t.key] || []).length;
                     const on = actif === t.key;
@@ -135,6 +135,7 @@ function DiscoursCard({ media: m }) {
     return (
         <div
             onClick={handleClick}
+            className="discours-card"
             style={{
                 display: 'grid',
                 gridTemplateColumns: 'auto 1fr auto',
@@ -171,7 +172,7 @@ function DiscoursCard({ media: m }) {
             </div>
 
             {/* Durée / bouton */}
-            <div style={{
+            <div className="discours-lire" style={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: '5px',

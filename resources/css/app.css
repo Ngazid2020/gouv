@@ -51,3 +51,103 @@
         @apply text-xs uppercase tracking-widest text-or font-semibold mb-2;
     }
 }
+
+/* ── Grilles responsive (Home) ───────────────────────────── */
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 40px;
+    align-items: center;
+    padding: 64px 22px 70px;
+    min-height: 560px;
+}
+.gouv-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 50px;
+    align-items: center;
+}
+.carte-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 34px;
+    align-items: stretch;
+}
+.commune-blocs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    flex: 1;
+}
+.agenda-media-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+.event-row {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid #E2E9F1;
+}
+.featured-article {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+}
+
+@media (max-width: 767px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 40px 16px 48px;
+        min-height: 0;
+    }
+    .hero-gov-card { display: none; }
+    .gouv-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+    .gouv-img { aspect-ratio: 16 / 9 !important; }
+    .carte-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .agenda-media-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    .event-row {
+        grid-template-columns: 60px 1fr;
+        gap: 14px;
+        padding: 16px 0;
+    }
+    .featured-article {
+        grid-column: auto;
+        grid-template-columns: 1fr;
+    }
+    .featured-article-text { padding: 1.5rem !important; }
+}
+
+/* ── Modal commune ───────────────────────────────────────── */
+@media (max-width: 599px) {
+    .modal-hd  { padding: 18px 16px !important; }
+    .modal-bd  { padding: 18px 16px !important; }
+    .modal-ft  { padding: 14px 16px !important; }
+    .modal-stat-grid   { grid-template-columns: repeat(2, 1fr) !important; }
+    .modal-atouts-grid { grid-template-columns: 1fr !important; }
+}
+
+/* ── Médiathèque tabs ────────────────────────────────────── */
+.tabs-bar {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+.tabs-bar::-webkit-scrollbar { display: none; }
+
+@media (max-width: 599px) {
+    .discours-card { grid-template-columns: auto 1fr !important; }
+    .discours-lire { display: none !important; }
+}

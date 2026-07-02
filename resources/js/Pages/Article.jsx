@@ -54,7 +54,7 @@ export default function Article({ article }) {
                             <img
                                 src={`/storage/${article.media_principal}`}
                                 alt={article.titre}
-                                className="w-full h-72 object-cover"
+                                className="w-full h-48 sm:h-72 object-cover"
                             />
                         </div>
                     )}

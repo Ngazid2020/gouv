@@ -39,7 +39,7 @@ export default function Home({ citation, gouverneur_nom, gouverneur_titre, gouve
                     <path d="M1050 90 a55 55 0 1 1 -22-44 a42 42 0 1 0 22 44Z" fill="#ffffff" opacity=".06"/>
                 </svg>
 
-                <div className="wrap relative z-10" style={{ display: 'grid', gridTemplateColumns: '1.05fr .95fr', gap: '40px', alignItems: 'center', padding: '64px 22px 70px', minHeight: '560px' }}>
+                <div className="wrap relative z-10 hero-grid">
                     {/* Gauche */}
                     <div>
                         <span className="inline-flex items-center gap-2 mb-6" style={{ background: 'rgba(255,255,255,.1)', border: '1px solid rgba(255,255,255,.22)', padding: '.38rem .9rem', borderRadius: '999px', fontSize: '.76rem', fontFamily: 'Archivo, sans-serif', letterSpacing: '.12em', textTransform: 'uppercase' }}>
@@ -72,7 +72,7 @@ export default function Home({ citation, gouverneur_nom, gouverneur_titre, gouve
                     </div>
 
                     {/* Droite — gov-card */}
-                    <div style={{ background: 'rgba(255,255,255,.07)', border: '1px solid rgba(255,255,255,.16)', borderRadius: '24px', padding: '18px', backdropFilter: 'blur(6px)', boxShadow: '0 30px 70px -30px rgba(0,0,0,.6)' }}>
+                    <div className="hero-gov-card" style={{ background: 'rgba(255,255,255,.07)', border: '1px solid rgba(255,255,255,.16)', borderRadius: '24px', padding: '18px', backdropFilter: 'blur(6px)', boxShadow: '0 30px 70px -30px rgba(0,0,0,.6)' }}>
                         {/* Photo gouverneur */}
                         <div style={{ aspectRatio: '4/4.4', borderRadius: '16px', overflow: 'hidden', background: 'linear-gradient(160deg, #0d4a86, #0a3360)', position: 'relative' }}>
                             {gouverneur_portrait ? (
@@ -108,10 +108,10 @@ export default function Home({ citation, gouverneur_nom, gouverneur_titre, gouve
             </section>
 
             {/* ===== MOT DU GOUVERNEUR ===== */}
-            <section className="py-20">
-                <div className="wrap" style={{ display: 'grid', gridTemplateColumns: '.9fr 1.1fr', gap: '50px', alignItems: 'center' }}>
+            <section className="py-12 sm:py-20">
+                <div className="wrap gouv-grid">
                     {/* Photo */}
-                    <div style={{ aspectRatio: '5/4', borderRadius: '18px', overflow: 'hidden', background: 'linear-gradient(160deg, #0d4a86, #0a3360)', position: 'relative' }}>
+                    <div className="gouv-img" style={{ aspectRatio: '5/4', borderRadius: '18px', overflow: 'hidden', background: 'linear-gradient(160deg, #0d4a86, #0a3360)', position: 'relative' }}>
                         {gouverneur_photo ? (
                             <img src={`/storage/${gouverneur_photo}`} alt="Gouverneur de Ngazidja" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center' }} />
                         ) : (
@@ -149,7 +149,7 @@ export default function Home({ citation, gouverneur_nom, gouverneur_titre, gouve
                         <p className="text-gris" style={{ fontSize: '1.04rem' }}>Cliquez sur une préfecture pour afficher ses communes, puis ouvrez la fiche d'une commune.</p>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '34px', alignItems: 'stretch' }}>
+                    <div className="carte-grid">
                         {/* Panneau carte */}
                         <div style={{ background: 'linear-gradient(180deg, #0a3a6e 0%, #06203f 100%)', borderRadius: '24px', padding: '18px', position: 'relative', overflow: 'hidden', boxShadow: '0 18px 50px -22px rgba(7,26,51,.35)' }}>
                             <span className="absolute font-label uppercase tracking-wider" style={{ top: '16px', left: '18px', color: '#bcd4ef', fontSize: '.68rem', letterSpacing: '.1em', zIndex: 3 }}>
@@ -195,7 +195,7 @@ export default function Home({ citation, gouverneur_nom, gouverneur_titre, gouve
                             </div>
 
                             {/* Commune blocs */}
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px', flex: 1 }}>
+                            <div className="commune-blocs">
                                 {communesDePref.length > 0 ? communesDePref.map(c => (
                                     <button
                                         key={c.slug}
@@ -220,9 +220,9 @@ export default function Home({ citation, gouverneur_nom, gouverneur_titre, gouve
             </section>
 
             {/* ===== MUNICIPALITÉS (aperçu 8 communes) ===== */}
-            <section className="py-20">
+            <section className="py-12 sm:py-20">
                 <div className="wrap">
-                    <div className="flex items-end justify-between mb-10" style={{ maxWidth: 'none' }}>
+                    <div className="flex items-end justify-between mb-10 flex-wrap gap-4" style={{ maxWidth: 'none' }}>
                         <div>
                             <p className="eyebrow">Municipalités</p>
                             <h2 className="font-serif text-bleu-ng" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.7rem)' }}>Les communes de Ngazidja</h2>
@@ -231,7 +231,7 @@ export default function Home({ citation, gouverneur_nom, gouverneur_titre, gouve
                             Voir les 28 communes {ICO_ARROW}
                         </Link>
                     </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '18px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '18px' }}>
                         {(communes || []).slice(0, 8).map(c => (
                             <MuniCard key={c.slug} commune={c} onClick={() => setFicheCommune(c)}/>
                         ))}
@@ -240,7 +240,7 @@ export default function Home({ citation, gouverneur_nom, gouverneur_titre, gouve
             </section>
 
             {/* ===== ACTUALITÉS ===== */}
-            <section className="py-20" style={{ background: '#f3f8fd' }}>
+            <section className="py-12 sm:py-20" style={{ background: '#f3f8fd' }}>
                 <div className="wrap">
                     <div className="mb-10">
                         <p className="eyebrow">Actualités</p>
@@ -260,8 +260,8 @@ export default function Home({ citation, gouverneur_nom, gouverneur_titre, gouve
             </section>
 
             {/* ===== AGENDA + MÉDIATHÈQUE ===== */}
-            <section className="py-20">
-                <div className="wrap" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '40px' }}>
+            <section className="py-12 sm:py-20">
+                <div className="wrap agenda-media-grid">
                     {/* Agenda */}
                     <div>
                         <p className="eyebrow">Agenda</p>
@@ -270,7 +270,7 @@ export default function Home({ citation, gouverneur_nom, gouverneur_titre, gouve
                             {(evenements || []).slice(0, 3).map(e => {
                                 const d = new Date(e.date);
                                 return (
-                                    <div key={e.id} style={{ display: 'grid', gridTemplateColumns: '84px 1fr', gap: '24px', padding: '22px 0', borderBottom: '1px solid #E2E9F1' }}>
+                                    <div key={e.id} className="event-row">
                                         <div className="text-right">
                                             <span className="font-serif block text-bleu-ng font-semibold" style={{ fontSize: '1.7rem', lineHeight: 1 }}>{d.getDate()}</span>
                                             <small className="font-label uppercase tracking-wider text-gris" style={{ fontSize: '.66rem' }}>{d.toLocaleDateString('fr-FR', { month: 'short' })}</small>
@@ -348,7 +348,7 @@ function FeaturedArticle({ article: a }) {
     const kindColors = { video: { bg: '#fdeceb', color: '#c0392b' }, photo: { bg: '#e7f1fb', color: '#14609E' }, info: { bg: '#eaf6f0', color: '#1F7A5C' } };
     const k = kindColors[a.type] || { bg: '#e7f1fb', color: '#14609E' };
     return (
-        <Link href={`/actualites/${a.slug}`} className="block rounded-[18px] overflow-hidden border border-ligne bg-white transition-all hover:shadow-md cursor-pointer" style={{ gridColumn: '1 / -1', display: 'grid', gridTemplateColumns: '1.15fr 1fr' }}>
+        <Link href={`/actualites/${a.slug}`} className="featured-article block rounded-[18px] overflow-hidden border border-ligne bg-white transition-all hover:shadow-md cursor-pointer">
             <div className="min-h-[300px] relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #1d6e8c, #0a3a5a)' }}>
                 {a.media_principal ? (
                     <img src={`/storage/${a.media_principal}`} alt={a.titre} className="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" />
@@ -359,7 +359,7 @@ function FeaturedArticle({ article: a }) {
                 )}
                 <span className="absolute bottom-3 left-3 font-label uppercase tracking-wider text-[.6rem]" style={{ color: 'rgba(255,255,255,.8)', zIndex: 1 }}>À la une</span>
             </div>
-            <div className="p-9 flex flex-col justify-center">
+            <div className="featured-article-text p-9 flex flex-col justify-center">
                 <div className="flex items-center gap-2.5 mb-2">
                     <span className="font-label text-[.62rem] uppercase tracking-wider font-semibold px-2 py-0.5 rounded" style={{ background: k.bg, color: k.color }}>À la une</span>
                     <span className="text-gris text-xs">{a.categorie} · {formatDate(a.date_publication)}</span>
