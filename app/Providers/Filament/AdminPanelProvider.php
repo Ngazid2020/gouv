@@ -6,6 +6,7 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationItem;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -53,6 +54,15 @@ class AdminPanelProvider extends PanelProvider
                     ? new HtmlString($this->authDecorations())
                     : '',
             )
+
+            /* ── Lien retour site public ───────────── */
+            ->navigationItems([
+                NavigationItem::make('← Site public')
+                    ->url('/')
+                    ->icon('heroicon-o-arrow-left-circle')
+                    ->openUrlInNewTab(false)
+                    ->sort(99),
+            ])
 
             /* ── Comportement de la navigation ─────── */
             ->sidebarCollapsibleOnDesktop()
