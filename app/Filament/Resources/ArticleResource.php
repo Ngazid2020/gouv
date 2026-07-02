@@ -104,6 +104,7 @@ class ArticleResource extends Resource
                     ->image()
                     ->disk('public')
                     ->directory('articles')
+                    ->maxSize(10240)
                     ->nullable()
                     ->columnSpanFull(),
             ]),
