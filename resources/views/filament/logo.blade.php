@@ -1,4 +1,4 @@
-<svg width="44" height="44" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<svg width="72" height="72" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <circle cx="60" cy="60" r="60" fill="#08457E"/>
     <circle cx="60" cy="60" r="55.5" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/>
     <defs>
