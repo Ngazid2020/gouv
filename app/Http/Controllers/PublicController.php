@@ -166,7 +166,7 @@ class PublicController extends Controller
 
     public function article(string $slug): Response
     {
-        $article = Article::with('medias')
+        $article = Article::with(['medias' => fn ($q) => $q->orderBy('ordre')])
             ->where('statut', 'publie')
             ->where('slug', $slug)
             ->firstOrFail();
