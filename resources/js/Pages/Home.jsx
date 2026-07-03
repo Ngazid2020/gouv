@@ -54,10 +54,6 @@ export default function Home({ citation, gouverneur_nom, gouverneur_titre, gouve
                             Institution, proximité et modernité au service des huit préfectures et des vingt-huit communes de l'île. Une fenêtre numérique sur l'action publique.
                         </p>
                         <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
-                            <Link href="/communes" className="inline-flex items-center justify-center gap-2 font-semibold text-[.92rem] px-5 py-3 rounded-full transition-all" style={{ background: 'linear-gradient(135deg, #C8A24A, #E3C878)', color: '#3a2c06', boxShadow: '0 10px 24px -12px rgba(200,162,74,.8)' }}>
-                                Explorer les communes {ICO_ARROW}
-                            </Link>
-
                             {/* Portrait officiel — mobile uniquement, caché sur ≥ 640 px */}
                             <div className="sm:hidden overflow-hidden relative" style={{ aspectRatio: '4/5', background: 'linear-gradient(160deg, #0d4a86, #0a3360)', marginLeft: '-1rem', marginRight: '-1rem', width: 'calc(100% + 2rem)' }}>
                                 {gouverneur_portrait ? (
@@ -79,8 +75,12 @@ export default function Home({ citation, gouverneur_nom, gouverneur_titre, gouve
                                 </div>
                             </div>
 
-                            <Link href="/gouverneur" className="inline-flex items-center justify-center gap-2 font-semibold text-[.92rem] px-5 py-3 rounded-full transition-all" style={{ border: '1.5px solid rgba(255,255,255,.4)', color: '#fff', background: 'transparent' }}>
+                            <Link href="/gouverneur" className="inline-flex items-center justify-center gap-2 font-semibold text-[.92rem] px-5 py-3 rounded-full transition-all sm:order-2" style={{ border: '1.5px solid rgba(255,255,255,.4)', color: '#fff', background: 'transparent' }}>
                                 Le Gouverneur
+                            </Link>
+
+                            <Link href="/communes" className="inline-flex items-center justify-center gap-2 font-semibold text-[.92rem] px-5 py-3 rounded-full transition-all sm:order-1" style={{ background: 'linear-gradient(135deg, #C8A24A, #E3C878)', color: '#3a2c06', boxShadow: '0 10px 24px -12px rgba(200,162,74,.8)' }}>
+                                Explorer les communes {ICO_ARROW}
                             </Link>
                         </div>
                         <div className="grid grid-cols-2 sm:flex sm:flex-wrap mt-10 gap-px sm:gap-8" style={{ background: 'rgba(255,255,255,.07)', borderRadius: '16px', overflow: 'hidden' }} >
