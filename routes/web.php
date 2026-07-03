@@ -17,6 +17,8 @@ Route::get('/mediatheque', [PublicController::class, 'mediatheque'])->name('medi
 Route::get('/agenda', [PublicController::class, 'agenda'])->name('agenda');
 Route::get('/contact', [PublicController::class, 'contact'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store')->middleware('throttle:5,1');
+Route::get('/mentions-legales', [PublicController::class, 'mentionsLegales'])->name('mentions-legales');
+Route::get('/confidentialite', [PublicController::class, 'confidentialite'])->name('confidentialite');
 
 Route::get('/robots.txt', function () {
     $sitemapUrl = rtrim(config('app.url'), '/').'/sitemap.xml';

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import LogoSVG from '@/Components/LogoSVG';
+import CookieBanner from '@/Components/CookieBanner';
 
 const NAV = [
     { href: '/',           label: 'Accueil' },
@@ -114,6 +115,8 @@ export default function PublicLayout({ children, title }) {
                 {children}
             </main>
 
+            <CookieBanner />
+
             {/* Footer */}
             <footer className="bg-bleu-nuit text-[#9ab0c8] pt-14 pb-8">
                 <div className="wrap">
@@ -167,7 +170,13 @@ export default function PublicLayout({ children, title }) {
 
                     <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-[#6a8aaa]">
                         <span>© {new Date().getFullYear()} Gouvernorat de l'Île Autonome de Ngazidja</span>
-                        <span className="font-label uppercase tracking-widest">Union des Comores</span>
+                        <div className="flex gap-4 items-center font-label uppercase tracking-wider">
+                            <Link href="/mentions-legales" className="hover:text-white transition-colors">Mentions légales</Link>
+                            <span className="opacity-30">·</span>
+                            <Link href="/confidentialite" className="hover:text-white transition-colors">Confidentialité</Link>
+                            <span className="opacity-30">·</span>
+                            <span>Union des Comores</span>
+                        </div>
                     </div>
                 </div>
             </footer>

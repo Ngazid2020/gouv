@@ -9,6 +9,9 @@
   "resources/js/Components/Checkbox.jsx": [
     "/build/assets/Login-DCJsqiN-.js"
   ],
+  "resources/js/Components/CookieBanner.jsx": [
+    "/build/assets/PublicLayout-CAYqzo9n.js"
+  ],
   "resources/js/Components/DangerButton.jsx": [
     "/build/assets/DeleteUserForm-Hy-SY24R.js"
   ],
@@ -19,10 +22,10 @@
     "/build/assets/FicheCommune-B690sprp.js"
   ],
   "resources/js/Components/FiltreActualites.jsx": [
-    "/build/assets/Actualites-Jgu09Kot.js"
+    "/build/assets/Actualites-CuUfhvhz.js"
   ],
   "resources/js/Components/FormulaireContact.jsx": [
-    "/build/assets/Contact-CVJuTn7w.js"
+    "/build/assets/Contact-CPqokMPi.js"
   ],
   "resources/js/Components/InputError.jsx": [
     "/build/assets/TextInput-BP-vnUns.js"
@@ -31,10 +34,10 @@
     "/build/assets/InputLabel-CE_n4Upz.js"
   ],
   "resources/js/Components/LogoSVG.jsx": [
-    "/build/assets/PublicLayout-CPWbtjZ1.js"
+    "/build/assets/PublicLayout-CAYqzo9n.js"
   ],
   "resources/js/Components/MediathequeTabs.jsx": [
-    "/build/assets/Mediatheque-DVo0UZET.js"
+    "/build/assets/Mediatheque-C2jhNYps.js"
   ],
   "resources/js/Components/Modal.jsx": [
     "/build/assets/DeleteUserForm-Hy-SY24R.js"
@@ -43,7 +46,7 @@
     "/build/assets/AuthenticatedLayout-zpMPTFSd.js"
   ],
   "resources/js/Components/OrganigrammeCabinet.jsx": [
-    "/build/assets/Cabinet-2ncaMz1r.js"
+    "/build/assets/Cabinet-vOGmWgUg.js"
   ],
   "resources/js/Components/PrimaryButton.jsx": [
     "/build/assets/PrimaryButton-DgVfVBwo.js"
@@ -55,7 +58,7 @@
     "/build/assets/DeleteUserForm-Hy-SY24R.js"
   ],
   "resources/js/Components/SeoHead.jsx": [
-    "/build/assets/PublicLayout-CPWbtjZ1.js"
+    "/build/assets/PublicLayout-CAYqzo9n.js"
   ],
   "resources/js/Components/TextInput.jsx": [
     "/build/assets/TextInput-BP-vnUns.js"
@@ -67,16 +70,16 @@
     "/build/assets/GuestLayout-B-R2jca9.js"
   ],
   "resources/js/Layouts/PublicLayout.jsx": [
-    "/build/assets/PublicLayout-CPWbtjZ1.js"
+    "/build/assets/PublicLayout-CAYqzo9n.js"
   ],
   "resources/js/Pages/Actualites.jsx": [
-    "/build/assets/Actualites-Jgu09Kot.js"
+    "/build/assets/Actualites-CuUfhvhz.js"
   ],
   "resources/js/Pages/Agenda.jsx": [
-    "/build/assets/Agenda-DBfK1GxA.js"
+    "/build/assets/Agenda-BMKuYP8k.js"
   ],
   "resources/js/Pages/Article.jsx": [
-    "/build/assets/Article-Dz22mbRc.js"
+    "/build/assets/Article-DGhpaN-e.js"
   ],
   "resources/js/Pages/Auth/ConfirmPassword.jsx": [
     "/build/assets/ConfirmPassword-zJiiJlnj.js"
@@ -97,28 +100,34 @@
     "/build/assets/VerifyEmail-3DaxC1ow.js"
   ],
   "resources/js/Pages/Cabinet.jsx": [
-    "/build/assets/Cabinet-2ncaMz1r.js"
+    "/build/assets/Cabinet-vOGmWgUg.js"
   ],
   "resources/js/Pages/Commune.jsx": [
-    "/build/assets/Commune-Bzp8YQ4E.js"
+    "/build/assets/Commune-bPx_v_wh.js"
   ],
   "resources/js/Pages/Communes.jsx": [
-    "/build/assets/Communes-BiIs1nnS.js"
+    "/build/assets/Communes-BSRlmM5d.js"
+  ],
+  "resources/js/Pages/Confidentialite.jsx": [
+    "/build/assets/Confidentialite-C3udCXlg.js"
   ],
   "resources/js/Pages/Contact.jsx": [
-    "/build/assets/Contact-CVJuTn7w.js"
+    "/build/assets/Contact-CPqokMPi.js"
   ],
   "resources/js/Pages/Dashboard.jsx": [
     "/build/assets/Dashboard-DOCLXSKk.js"
   ],
   "resources/js/Pages/Gouverneur.jsx": [
-    "/build/assets/Gouverneur-QroVEBHU.js"
+    "/build/assets/Gouverneur-D2pEafff.js"
   ],
   "resources/js/Pages/Home.jsx": [
-    "/build/assets/Home-CqDHNcQ0.js"
+    "/build/assets/Home-DDzZxscG.js"
   ],
   "resources/js/Pages/Mediatheque.jsx": [
-    "/build/assets/Mediatheque-DVo0UZET.js"
+    "/build/assets/Mediatheque-C2jhNYps.js"
+  ],
+  "resources/js/Pages/MentionsLegales.jsx": [
+    "/build/assets/MentionsLegales-J0n_CTen.js"
   ],
   "resources/js/Pages/Profile/Edit.jsx": [
     "/build/assets/Edit-BFeM5QDF.js"

@@ -203,4 +203,14 @@ class PublicController extends Controller
 
         return Inertia::render('Contact', ['membres' => $membres]);
     }
+
+    public function mentionsLegales(): Response
+    {
+        return Inertia::render('MentionsLegales');
+    }
+
+    public function confidentialite(): Response
+    {
+        return Inertia::render('Confidentialite');
+    }
 }
