@@ -53,11 +53,33 @@ export default function Home({ citation, gouverneur_nom, gouverneur_titre, gouve
                         <p style={{ fontSize: '1.12rem', color: '#d4e3f4', maxWidth: '520px', marginBottom: '2rem' }}>
                             Institution, proximité et modernité au service des huit préfectures et des vingt-huit communes de l'île. Une fenêtre numérique sur l'action publique.
                         </p>
-                        <div className="flex gap-4 flex-wrap">
-                            <Link href="/communes" className="inline-flex items-center gap-2 font-semibold text-[.92rem] px-5 py-3 rounded-full transition-all" style={{ background: 'linear-gradient(135deg, #C8A24A, #E3C878)', color: '#3a2c06', boxShadow: '0 10px 24px -12px rgba(200,162,74,.8)' }}>
+                        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4">
+                            <Link href="/communes" className="inline-flex items-center justify-center gap-2 font-semibold text-[.92rem] px-5 py-3 rounded-full transition-all" style={{ background: 'linear-gradient(135deg, #C8A24A, #E3C878)', color: '#3a2c06', boxShadow: '0 10px 24px -12px rgba(200,162,74,.8)' }}>
                                 Explorer les communes {ICO_ARROW}
                             </Link>
-                            <Link href="/gouverneur" className="inline-flex items-center gap-2 font-semibold text-[.92rem] px-5 py-3 rounded-full transition-all" style={{ border: '1.5px solid rgba(255,255,255,.4)', color: '#fff', background: 'transparent' }}>
+
+                            {/* Portrait officiel — mobile uniquement, caché sur ≥ 640 px */}
+                            <div className="sm:hidden overflow-hidden relative" style={{ aspectRatio: '4/5', background: 'linear-gradient(160deg, #0d4a86, #0a3360)', marginLeft: '-1rem', marginRight: '-1rem', width: 'calc(100% + 2rem)' }}>
+                                {gouverneur_portrait ? (
+                                    <img src={`/storage/${gouverneur_portrait}`} alt="Portrait officiel du Gouverneur" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center' }} />
+                                ) : (
+                                    <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'end center', paddingBottom: '10px' }}>
+                                        <svg viewBox="0 0 120 160" width="70" opacity="0.2">
+                                            <ellipse cx="60" cy="45" rx="32" ry="35" fill="#cfe0f2"/>
+                                            <path d="M5 160 Q5 100 60 100 Q115 100 115 160Z" fill="#cfe0f2"/>
+                                        </svg>
+                                    </div>
+                                )}
+                                <span style={{ position: 'absolute', top: '8px', left: '26px', background: 'rgba(7,26,51,.55)', color: '#cfe0f2', fontSize: '.58rem', fontFamily: 'Archivo, sans-serif', letterSpacing: '.1em', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '0 0 8px 0', backdropFilter: 'blur(4px)' }}>
+                                    Portrait officiel
+                                </span>
+                                <div style={{ position: 'absolute', bottom: 0, left: '10px', right: 0, padding: '10px 27px', background: 'linear-gradient(to top, rgba(7,26,51,.9), transparent)' }}>
+                                    <div className="font-serif font-semibold text-white" style={{ fontSize: '1rem', padding: '0 0 2px 0' }}>{gouverneur_nom || 'Ibrahim Mze Mohamed'}</div>
+                                    <div style={{ fontSize: '.66rem', color: '#a9c6e3', fontFamily: 'Archivo, sans-serif', textTransform: 'uppercase', letterSpacing: '.06em', paddingBottom: '10px' }}>{gouverneur_titre || "Gouverneur de l'île de Ngazidja"}</div>
+                                </div>
+                            </div>
+
+                            <Link href="/gouverneur" className="inline-flex items-center justify-center gap-2 font-semibold text-[.92rem] px-5 py-3 rounded-full transition-all" style={{ border: '1.5px solid rgba(255,255,255,.4)', color: '#fff', background: 'transparent' }}>
                                 Le Gouverneur
                             </Link>
                         </div>
