@@ -83,10 +83,10 @@ export default function Home({ citation, gouverneur_nom, gouverneur_titre, gouve
                                 Le Gouverneur
                             </Link>
                         </div>
-                        <div className="flex gap-8 flex-wrap mt-10">
+                        <div className="grid grid-cols-2 sm:flex sm:flex-wrap mt-10 gap-px sm:gap-8" style={{ background: 'rgba(255,255,255,.07)', borderRadius: '16px', overflow: 'hidden' }} >
                             {[['8','Préfectures'],['28','Communes'],['~520 000','Habitants'],['1 148 km²','Superficie']].map(([n,l]) => (
-                                <div key={l}>
-                                    <span className="font-serif block" style={{ fontSize: '1.9rem', fontWeight: 600 }}>{n}</span>
+                                <div key={l} className="flex flex-col items-center justify-center text-center sm:items-start sm:text-left sm:bg-transparent" style={{ padding: '1.1rem .5rem', background: 'rgba(255,255,255,.04)' }}>
+                                    <span className="font-serif block" style={{ fontSize: '1.9rem', fontWeight: 600, lineHeight: 1.1 }}>{n}</span>
                                     <small className="font-label uppercase tracking-wider text-[.66rem]" style={{ color: '#9fc0e0' }}>{l}</small>
                                 </div>
                             ))}
