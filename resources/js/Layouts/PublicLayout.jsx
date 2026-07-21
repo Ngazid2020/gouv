@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
+import { AnimatePresence, motion } from 'framer-motion';
 import LogoSVG from '@/Components/LogoSVG';
 import CookieBanner from '@/Components/CookieBanner';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 const NAV = [
     { href: '/',           label: 'Accueil' },
@@ -15,7 +17,10 @@ const NAV = [
 
 export default function PublicLayout({ children, title }) {
     const { url } = usePage();
+    const path = url.split('?')[0];
     const [open, setOpen] = useState(false);
+
+    useScrollReveal();
 
     return (
         <div className="min-h-screen flex flex-col">
@@ -84,36 +89,54 @@ export default function PublicLayout({ children, title }) {
                 </div>
 
                 {/* Mobile menu */}
-                {open && (
-                    <div className="lg:hidden border-t border-ligne bg-white px-4 pb-4">
-                        {NAV.map(({ href, label }) => (
-                            <Link
-                                key={href}
-                                href={href}
-                                onClick={() => setOpen(false)}
-                                className="block py-3 px-2 text-[0.95rem] font-medium border-b border-ligne/50 last:border-0 text-bleu-nuit hover:text-bleu-ng"
-                            >
-                                {label}
-                            </Link>
-                        ))}
-                        <a
-                            href="/admin"
-                            onClick={() => setOpen(false)}
-                            className="mt-3 flex items-center gap-2 px-3 py-3 rounded-[12px] bg-bleu-ng text-white font-semibold text-[0.92rem]"
+                <AnimatePresence initial={false}>
+                    {open && (
+                        <motion.div
+                            key="mobile-menu"
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
+                            className="lg:hidden border-t border-ligne bg-white px-4 pb-4 overflow-hidden"
                         >
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                            </svg>
-                            Espace Administration
-                        </a>
-                    </div>
-                )}
+                            {NAV.map(({ href, label }) => (
+                                <Link
+                                    key={href}
+                                    href={href}
+                                    onClick={() => setOpen(false)}
+                                    className="block py-3 px-2 text-[0.95rem] font-medium border-b border-ligne/50 last:border-0 text-bleu-nuit hover:text-bleu-ng"
+                                >
+                                    {label}
+                                </Link>
+                            ))}
+                            <a
+                                href="/admin"
+                                onClick={() => setOpen(false)}
+                                className="mt-3 flex items-center gap-2 px-3 py-3 rounded-[12px] bg-bleu-ng text-white font-semibold text-[0.92rem]"
+                            >
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                                    <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                </svg>
+                                Espace Administration
+                            </a>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             </header>
 
             {/* Page content */}
-            <main className="flex-1">
-                {children}
-            </main>
+            <AnimatePresence mode="wait" initial={false}>
+                <motion.main
+                    key={path}
+                    className="flex-1"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
+                >
+                    {children}
+                </motion.main>
+            </AnimatePresence>
 
             <CookieBanner />
 
