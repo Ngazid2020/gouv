@@ -102,7 +102,7 @@ export default function Home({ citation, gouverneur_nom, gouverneur_titre, gouve
                                         onMouseLeave={e => { e.currentTarget.style.borderColor = '#E2E9F1'; e.currentTarget.style.boxShadow = 'none'; }}
                                     >
                                         <div className="absolute left-0 top-0 bottom-0 w-1 rounded-l-[12px]" style={{ background: activePref?.couleur || '#2E8FD6' }}/>
-                                        <p className="font-serif font-semibold text-bleu-ng pl-2" style={{ fontSize: '1.02rem', marginBottom: '2px' }}>{c.nom} test ngazid</p>
+                                        <p className="font-serif font-semibold text-bleu-ng pl-2" style={{ fontSize: '1.02rem', marginBottom: '2px' }}>{c.nom}</p>
                                         <p className="text-gris pl-2" style={{ fontSize: '.78rem' }}>Voir la fiche</p>
                                     </button>
                                 )) : (
@@ -116,7 +116,7 @@ export default function Home({ citation, gouverneur_nom, gouverneur_titre, gouve
             </section>
 
             {/* ===== MUNICIPALITÉS (aperçu 8 communes) ===== */}
-            <section className="py-12 sm:py-20">
+            {/* <section className="py-12 sm:py-20">
                 <div className="wrap">
                     <div className="flex items-end justify-between mb-10 flex-wrap gap-4" style={{ maxWidth: 'none' }}>
                         <div>
@@ -133,7 +133,7 @@ export default function Home({ citation, gouverneur_nom, gouverneur_titre, gouve
                         ))}
                     </div>
                 </div>
-            </section>
+            </section> */}
 
             {/* ===== ACTUALITÉS ===== */}
            

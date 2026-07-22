@@ -82,9 +82,9 @@ export default function FicheCommune({ commune, onClose }) {
                             </Avatar>
                             <div>
                                 <div style={{
-                                    fontFamily: 'Archivo, sans-serif', fontSize: '.66rem',
-                                    letterSpacing: '.1em', textTransform: 'uppercase', color: '#C8A24A',
-                                }}>Maire de la commune - ('Price')</div>
+                                    fontFamily: 'Archivo, sans-serif', fontSize: '1.23rem',
+                                    letterSpacing: '.1em', textTransform: 'uppercase', color: '#000',
+                                }}>Price</div>
                                 <div style={{
                                     fontFamily: 'Fraunces, serif', fontWeight: 600,
                                     fontSize: '1.2rem', color: '#08457E',
@@ -161,14 +161,14 @@ export default function FicheCommune({ commune, onClose }) {
                     display: 'flex', gap: '12px', flexWrap: 'wrap',
                     padding: '20px 28px', borderTop: '1px solid #E2E9F1', background: '#fafcfe',
                 }}>
-                    <Link
+                    {/* <Link
                         href={`/communes/${commune.slug}`}
                         onClick={onClose}
                         style={btnOr}
                     >
                         Consulter les articles de la commune →
-                    </Link>
-                    <button onClick={onClose} style={btnGhost}>Fermer</button>
+                    </Link> */}
+                    <button onClick={onClose} style={btnGhost}>Close</button>
                 </div>
             </div>
         </div>
