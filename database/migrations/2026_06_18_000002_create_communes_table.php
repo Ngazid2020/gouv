@@ -10,6 +10,7 @@ return new class extends Migration
     {
         Schema::create('communes', function (Blueprint $table) {
             $table->id();
+            $table->float('price', 10, 2)->nullable();
             $table->string('slug')->unique();
             $table->string('nom');
             $table->foreignId('prefecture_id')->constrained()->cascadeOnDelete();

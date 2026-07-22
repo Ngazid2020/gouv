@@ -10,6 +10,7 @@ class Commune extends Model
 {
     protected $fillable = [
         'slug',
+        'price',
         'nom',
         'prefecture_id',
         'est_chef_lieu',

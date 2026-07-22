@@ -20,6 +20,7 @@ class PublicController extends Controller
             ->get()
             ->map(fn ($c) => [
                 'id' => $c->id,
+                'price' => $c->price,
                 'slug' => $c->slug,
                 'nom' => $c->nom,
                 'svg_path' => $c->svg_path,

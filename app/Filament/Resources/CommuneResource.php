@@ -41,6 +41,10 @@ class CommuneResource extends Resource
                 Forms\Components\TextInput::make('nom')
                     ->required()
                     ->maxLength(255),
+                Forms\Components\TextInput::make('price')
+                    ->label('Prix du mètre carré (€)')
+                    ->numeric()
+                    ->step(1),
 
                 Forms\Components\TextInput::make('slug')
                     ->required()

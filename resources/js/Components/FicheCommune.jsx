@@ -84,17 +84,17 @@ export default function FicheCommune({ commune, onClose }) {
                                 <div style={{
                                     fontFamily: 'Archivo, sans-serif', fontSize: '.66rem',
                                     letterSpacing: '.1em', textTransform: 'uppercase', color: '#C8A24A',
-                                }}>Maire de la commune</div>
+                                }}>Maire de la commune - ('Price')</div>
                                 <div style={{
                                     fontFamily: 'Fraunces, serif', fontWeight: 600,
                                     fontSize: '1.2rem', color: '#08457E',
-                                }}>{maire.nom}</div>
+                                }}>{commune.price && `${commune.price} €/m²`}</div>
                             </div>
                         </div>
                     )}
 
                     {/* .stat-grid */}
-                    {(commune.population || commune.foyers || commune.nb_conseillers || commune.nb_villages) && (
+                    {/* {(commune.population || commune.foyers || commune.nb_conseillers || commune.nb_villages) && (
                         <div className="modal-stat-grid" style={{
                             display: 'grid', gridTemplateColumns: 'repeat(4,1fr)',
                             gap: '12px', marginBottom: '22px',
@@ -112,10 +112,10 @@ export default function FicheCommune({ commune, onClose }) {
                                 <StatBox label="Localités">{commune.nb_villages}</StatBox>
                             )}
                         </div>
-                    )}
+                    )} */}
 
                     {/* .adj-list */}
-                    {(adjoints.length > 0 || commune.nb_conseillers) && (
+                    {/* {(adjoints.length > 0 || commune.nb_conseillers) && (
                         <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', marginBottom: '22px' }}>
                             {adjoints.map(a => (
                                 <AdjointCard key={a.id} couleur={couleur} nom={a.nom} role={roleLabel(a.role)} />
@@ -130,7 +130,7 @@ export default function FicheCommune({ commune, onClose }) {
                                 />
                             )}
                         </div>
-                    )}
+                    )} */}
 
                     {/* .two-col atouts + défis */}
                     {(commune.atouts?.length || commune.defis?.length) ? (
