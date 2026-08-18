@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use App\Settings\GoverneurSettings;
+use App\Support\RichTextSanitizer;
 use Filament\Forms;
 use Filament\Pages\SettingsPage;
 use Filament\Schemas\Components\Section;
@@ -48,6 +49,7 @@ class GoverneurPage extends SettingsPage
                     ->label('Portrait officiel — affiché dans le héros de la page d\'accueil')
                     ->helperText('Photo formelle, cadrage portrait (recommandé : 800 × 900 px minimum).')
                     ->image()
+                    ->acceptedFileTypes(['image/png', 'image/jpeg', 'image/webp'])
                     ->disk('public')
                     ->visibility('public')
                     ->directory('gouverneur')
@@ -57,6 +59,7 @@ class GoverneurPage extends SettingsPage
                     ->label('Photo du Gouverneur — affichée dans la section « Mot du Gouverneur »')
                     ->helperText('Photo en situation, cadrage paysage ou portrait libre.')
                     ->image()
+                    ->acceptedFileTypes(['image/png', 'image/jpeg', 'image/webp'])
                     ->disk('public')
                     ->directory('gouverneur')
                     ->nullable(),
@@ -65,12 +68,14 @@ class GoverneurPage extends SettingsPage
             Forms\Components\RichEditor::make('biographie')
                 ->label('Biographie')
                 ->columnSpanFull()
-                ->toolbarButtons(['bold', 'italic', 'underline', 'link', 'orderedList', 'bulletList', 'blockquote', 'h2', 'h3']),
+                ->toolbarButtons(['bold', 'italic', 'underline', 'link', 'orderedList', 'bulletList', 'blockquote', 'h2', 'h3'])
+                ->dehydrateStateUsing(fn (?string $state): ?string => RichTextSanitizer::clean($state)),
 
             Forms\Components\RichEditor::make('vision')
                 ->label('Vision')
                 ->columnSpanFull()
-                ->toolbarButtons(['bold', 'italic', 'underline', 'link', 'orderedList', 'bulletList', 'blockquote', 'h2', 'h3']),
+                ->toolbarButtons(['bold', 'italic', 'underline', 'link', 'orderedList', 'bulletList', 'blockquote', 'h2', 'h3'])
+                ->dehydrateStateUsing(fn (?string $state): ?string => RichTextSanitizer::clean($state)),
 
             Forms\Components\Textarea::make('citation')
                 ->label('Citation (mot du Gouverneur)')

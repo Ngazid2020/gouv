@@ -90,9 +90,6 @@
   "resources/js/Pages/Auth/Login.jsx": [
     "/build/assets/Login-DCJsqiN-.js"
   ],
-  "resources/js/Pages/Auth/Register.jsx": [
-    "/build/assets/Register-OdfkC5WB.js"
-  ],
   "resources/js/Pages/Auth/ResetPassword.jsx": [
     "/build/assets/ResetPassword-BJMV7pbW.js"
   ],
@@ -142,7 +139,7 @@
     "/build/assets/UpdateProfileInformationForm-DmOzctMU.js"
   ],
   "resources/js/Pages/Welcome.jsx": [
-    "/build/assets/Welcome-SEhQsnTJ.js"
+    "/build/assets/Welcome-DTF2fzql.js"
   ],
   "resources/js/hooks/useScrollReveal.js": [
     "/build/assets/PublicLayout-CQb5nNo3.js"

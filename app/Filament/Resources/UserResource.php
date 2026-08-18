@@ -13,6 +13,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 use Spatie\Permission\Models\Role;
 
 class UserResource extends Resource
@@ -32,6 +33,31 @@ class UserResource extends Resource
     public static function canAccess(): bool
     {
         return auth()->user()?->hasAnyRole(['super-administrateur', 'administrateur']);
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return static::canManage($record);
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return static::canManage($record);
+    }
+
+    /**
+     * Anti-escalade : un compte qui n'est pas super-administrateur ne peut ni
+     * modifier ni supprimer un compte super-administrateur (sinon un
+     * administrateur pourrait réinitialiser le mot de passe d'un super-admin
+     * et prendre le contrôle du compte).
+     */
+    protected static function canManage(Model $record): bool
+    {
+        if (auth()->user()?->hasRole('super-administrateur')) {
+            return true;
+        }
+
+        return ! $record->hasRole('super-administrateur');
     }
 
     public static function form(Schema $schema): Schema
@@ -143,10 +169,17 @@ class UserResource extends Resource
                 BulkActionGroup::make([
                     DeleteBulkAction::make()
                         ->using(function (array $ids): void {
-                            $currentId = auth()->id();
+                            $current = auth()->user();
                             User::whereIn('id', $ids)
-                                ->where('id', '!=', $currentId)
-                                ->each(fn (User $u) => $u->delete());
+                                ->where('id', '!=', $current->id)
+                                ->get()
+                                ->each(function (User $u) use ($current): void {
+                                    // Ne jamais supprimer un super-admin via un compte non super-admin.
+                                    if (! $current->hasRole('super-administrateur') && $u->hasRole('super-administrateur')) {
+                                        return;
+                                    }
+                                    $u->delete();
+                                });
                         }),
                 ]),
             ])

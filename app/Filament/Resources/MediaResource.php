@@ -72,7 +72,8 @@ class MediaResource extends Resource
                     ->label('Fichier (image ou PDF)')
                     ->disk('public')
                     ->directory('medias')
-                    ->acceptedFileTypes(['image/*', 'application/pdf'])
+                    // Liste blanche explicite : pas de SVG (script embarqué = XSS stocké).
+                    ->acceptedFileTypes(['image/png', 'image/jpeg', 'image/webp', 'application/pdf'])
                     ->maxSize(10240)
                     ->imagePreviewHeight('80')
                     ->nullable(),
@@ -124,18 +125,18 @@ class MediaResource extends Resource
                     ->state(fn (Media $record): string => $record->chemin ? 'fichier' : ($record->url ? 'url' : 'aucune'))
                     ->icon(fn (string $state): string => match ($state) {
                         'fichier' => 'heroicon-o-arrow-down-tray',
-                        'url'     => 'heroicon-o-link',
-                        default   => 'heroicon-o-minus-circle',
+                        'url' => 'heroicon-o-link',
+                        default => 'heroicon-o-minus-circle',
                     })
                     ->color(fn (string $state): string => match ($state) {
                         'fichier' => 'success',
-                        'url'     => 'info',
-                        default   => 'gray',
+                        'url' => 'info',
+                        default => 'gray',
                     })
                     ->tooltip(fn (string $state): string => match ($state) {
                         'fichier' => 'Fichier uploadé',
-                        'url'     => 'URL externe',
-                        default   => 'Aucune source définie',
+                        'url' => 'URL externe',
+                        default => 'Aucune source définie',
                     }),
 
                 Tables\Columns\TextColumn::make('ordre')
