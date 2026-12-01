@@ -1,4 +1,7 @@
 {
+  "lang/fr.json": [
+    "/build/assets/i18n-rhjRJOag.js"
+  ],
   "node_modules/laravel-vite-plugin/inertia-helpers/index.js": [],
   "resources/js/Components/ApplicationLogo.jsx": [
     "/build/assets/ApplicationLogo-xMpxFOcX.js"
@@ -7,16 +10,16 @@
     "/build/assets/FicheCommune-B690sprp.js"
   ],
   "resources/js/Components/Checkbox.jsx": [
-    "/build/assets/Login-DCJsqiN-.js"
+    "/build/assets/Login-DUy_-6ws.js"
   ],
   "resources/js/Components/CookieBanner.jsx": [
     "/build/assets/PublicLayout-CQb5nNo3.js"
   ],
   "resources/js/Components/DangerButton.jsx": [
-    "/build/assets/DeleteUserForm-Hy-SY24R.js"
+    "/build/assets/DeleteUserForm-CZeIxJAW.js"
   ],
   "resources/js/Components/Dropdown.jsx": [
-    "/build/assets/AuthenticatedLayout-zpMPTFSd.js"
+    "/build/assets/AuthenticatedLayout-BesDBrNL.js"
   ],
   "resources/js/Components/FicheCommune.jsx": [
     "/build/assets/FicheCommune-B690sprp.js"
@@ -40,10 +43,10 @@
     "/build/assets/Mediatheque-DofPI83z.js"
   ],
   "resources/js/Components/Modal.jsx": [
-    "/build/assets/DeleteUserForm-Hy-SY24R.js"
+    "/build/assets/DeleteUserForm-CZeIxJAW.js"
   ],
   "resources/js/Components/NavLink.jsx": [
-    "/build/assets/AuthenticatedLayout-zpMPTFSd.js"
+    "/build/assets/AuthenticatedLayout-BesDBrNL.js"
   ],
   "resources/js/Components/OrganigrammeCabinet.jsx": [
     "/build/assets/Cabinet-DEpz60LX.js"
@@ -52,10 +55,10 @@
     "/build/assets/PrimaryButton-DgVfVBwo.js"
   ],
   "resources/js/Components/ResponsiveNavLink.jsx": [
-    "/build/assets/AuthenticatedLayout-zpMPTFSd.js"
+    "/build/assets/AuthenticatedLayout-BesDBrNL.js"
   ],
   "resources/js/Components/SecondaryButton.jsx": [
-    "/build/assets/DeleteUserForm-Hy-SY24R.js"
+    "/build/assets/DeleteUserForm-CZeIxJAW.js"
   ],
   "resources/js/Components/SeoHead.jsx": [
     "/build/assets/PublicLayout-CQb5nNo3.js"
@@ -64,7 +67,7 @@
     "/build/assets/TextInput-BP-vnUns.js"
   ],
   "resources/js/Layouts/AuthenticatedLayout.jsx": [
-    "/build/assets/AuthenticatedLayout-zpMPTFSd.js"
+    "/build/assets/AuthenticatedLayout-BesDBrNL.js"
   ],
   "resources/js/Layouts/GuestLayout.jsx": [
     "/build/assets/GuestLayout-B-R2jca9.js"
@@ -82,19 +85,19 @@
     "/build/assets/Article-BudKgmKh.js"
   ],
   "resources/js/Pages/Auth/ConfirmPassword.jsx": [
-    "/build/assets/ConfirmPassword-zJiiJlnj.js"
+    "/build/assets/ConfirmPassword-BDAqhpWJ.js"
   ],
   "resources/js/Pages/Auth/ForgotPassword.jsx": [
-    "/build/assets/ForgotPassword-DFfhu8Sk.js"
+    "/build/assets/ForgotPassword-hphI-Y9b.js"
   ],
   "resources/js/Pages/Auth/Login.jsx": [
-    "/build/assets/Login-DCJsqiN-.js"
+    "/build/assets/Login-DUy_-6ws.js"
   ],
   "resources/js/Pages/Auth/ResetPassword.jsx": [
-    "/build/assets/ResetPassword-BJMV7pbW.js"
+    "/build/assets/ResetPassword-B1OenzMo.js"
   ],
   "resources/js/Pages/Auth/VerifyEmail.jsx": [
-    "/build/assets/VerifyEmail-3DaxC1ow.js"
+    "/build/assets/VerifyEmail-ZGSvZjap.js"
   ],
   "resources/js/Pages/Cabinet.jsx": [
     "/build/assets/Cabinet-DEpz60LX.js"
@@ -112,7 +115,7 @@
     "/build/assets/Contact-CXEcr4hv.js"
   ],
   "resources/js/Pages/Dashboard.jsx": [
-    "/build/assets/Dashboard-DOCLXSKk.js"
+    "/build/assets/Dashboard-DpGACHQ-.js"
   ],
   "resources/js/Pages/Gouverneur.jsx": [
     "/build/assets/Gouverneur-CAkXJHtn.js"
@@ -127,22 +130,25 @@
     "/build/assets/MentionsLegales-DVTfrayB.js"
   ],
   "resources/js/Pages/Profile/Edit.jsx": [
-    "/build/assets/Edit-BFeM5QDF.js"
+    "/build/assets/Edit-Boz-NxuE.js"
   ],
   "resources/js/Pages/Profile/Partials/DeleteUserForm.jsx": [
-    "/build/assets/DeleteUserForm-Hy-SY24R.js"
+    "/build/assets/DeleteUserForm-CZeIxJAW.js"
   ],
   "resources/js/Pages/Profile/Partials/UpdatePasswordForm.jsx": [
-    "/build/assets/UpdatePasswordForm-zvD8TgBd.js"
+    "/build/assets/UpdatePasswordForm-BG9VSdn-.js"
   ],
   "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.jsx": [
-    "/build/assets/UpdateProfileInformationForm-DmOzctMU.js"
+    "/build/assets/UpdateProfileInformationForm-FS01moDA.js"
   ],
   "resources/js/Pages/Welcome.jsx": [
     "/build/assets/Welcome-DTF2fzql.js"
   ],
   "resources/js/hooks/useScrollReveal.js": [
     "/build/assets/PublicLayout-CQb5nNo3.js"
+  ],
+  "resources/js/lib/i18n.js": [
+    "/build/assets/i18n-rhjRJOag.js"
   ],
   "resources/js/ssr.jsx": [],
   "vendor/tightenco/ziggy/dist/index.js": []

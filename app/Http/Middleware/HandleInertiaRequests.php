@@ -33,6 +33,8 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
+            // Langue active, utilisée par useTranslation() côté React (lang/{locale}.json).
+            'locale' => app()->getLocale(),
             'auth' => [
                 'user' => $request->user(),
             ],

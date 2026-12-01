@@ -60,6 +60,10 @@ class SecurityHeaders
             "img-src 'self' data: blob: https:",
             "media-src 'self' https:",
             "connect-src 'self'",
+            // FilePond (FileUpload Filament) génère ses aperçus d'image dans un Web Worker
+            // créé depuis une URL blob: ; sans cette directive, worker-src retombe sur
+            // script-src (sans blob:) et les aperçus restent gris.
+            "worker-src 'self' blob:",
             // Lecteurs vidéo intégrés de la médiathèque (cf. MediathequeTabs.jsx : getEmbedUrl).
             "frame-src 'self' https://www.youtube-nocookie.com https://player.vimeo.com",
             "object-src 'none'",

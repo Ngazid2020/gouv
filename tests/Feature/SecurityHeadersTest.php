@@ -36,4 +36,18 @@ class SecurityHeadersTest extends TestCase
         $this->assertStringContainsString('https://www.youtube-nocookie.com', $csp);
         $this->assertStringContainsString('https://player.vimeo.com', $csp);
     }
+
+    public function test_csp_allows_filepond_preview_workers_without_opening_scripts_to_blob(): void
+    {
+        if (file_exists(public_path('hot'))) {
+            $this->markTestSkipped('CSP désactivée pendant que Vite (HMR) tourne.');
+        }
+
+        $csp = $this->get('/admin/login')->headers->get('Content-Security-Policy');
+
+        $this->assertStringContainsString("worker-src 'self' blob:", $csp);
+        $this->assertMatchesRegularExpression('/script-src [^;]*/', $csp);
+        preg_match('/script-src ([^;]*)/', $csp, $m);
+        $this->assertStringNotContainsString('blob:', $m[1]);
+    }
 }
