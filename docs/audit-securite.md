@@ -21,7 +21,7 @@ Base **saine** : requêtes Eloquent paramétrées (pas d'injection SQL), CSRF ac
 | 6 | 🟡 Moyen | Dépendances PHP vulnérables (16 CVE : guzzle, psr7, commonmark) | ✅ Corrigé |
 | 7 | 🔵 Faible | Config `.env` à durcir avant production | ⏳ À faire (déploiement) |
 | 8 | 🔵 Faible | Dépendances npm de dev vulnérables | ✅ Corrigé (1 faible dev-only restante) |
-| 9 | 🔵 Faible | Journal d'audit partiel (User/rôles non tracés) | ⏳ À faire |
+| 9 | 🔵 Faible | Journal d'audit partiel (User/rôles non tracés) | ✅ Corrigé |
 
 ---
 
@@ -133,9 +133,19 @@ Positifs : cookies `http_only=true`, `same_site=lax`, `AuthenticateSession` acti
 
 ---
 
-### 🔵 9 — Journal d'audit partiel  ⏳ À faire
+### 🔵 9 — Journal d'audit partiel  ✅ Corrigé
 
-`owen-it/laravel-auditing` est actif sur `Article`, `AgendaEvent`, `CabinetMember` uniquement. **Non tracés** : `User` (changements de rôles !), `Commune`, `Prefecture`, `Media`, `ContactMessage`, réglages du gouverneur. → ajouter le trait `Auditable` à ces modèles, en priorité `User`.
+**Constat.** `owen-it/laravel-auditing` était actif sur `Article`, `AgendaEvent`, `CabinetMember` uniquement. **Non tracés** : `User` (changements de rôles !), `Commune`, `Prefecture`, `Elu`, `Media`, `ContactMessage`, réglages du gouverneur.
+
+**Correctif appliqué.**
+- `User` : trait `Auditable`, avec `password` et `remember_token` exclus du journal.
+- **Rôles** : la relation pivot spatie ne déclenche aucun événement Eloquent. Nouvelle action `App\Actions\SyncUserRoles` (utilisée par `UserResource`) : un audit `roles_updated` avec les rôles avant/après, écrit seulement si l'ensemble change.
+- `Commune`, `Prefecture`, `Elu`, `Media` : trait `Auditable`.
+- `ContactMessage` : seul le traitement back-office est tracé (`updated`/`deleted`, champs `statut` et `cabinet_member_id`). Le contenu et les coordonnées des visiteurs ne sont pas recopiés (minimisation des données personnelles).
+- Réglages du gouverneur (`spatie/laravel-settings`, non Eloquent) : listener `App\Listeners\AuditSettingsChanges` sur `SavingSettings`, audit `settings_updated` avec les seules propriétés modifiées (`auditable_id = 0`, `tags` = groupe).
+- Tests : `tests/Feature/AuditTrailTest.php` (5 tests).
+
+**Limites.** Un changement de rôle fait hors de `SyncUserRoles` (tinker, seeder, futur code appelant `assignRole` directement) n'est pas tracé : passer par l'action. Les audits ne sont pas consultables depuis le back-office (lecture en base uniquement).
 
 ---
 
@@ -185,11 +195,15 @@ Suite de tests : **30 tests / 72 assertions — 100 % au vert** après tous les 
 | `package-lock.json` | `npm audit fix` (critiques/hautes résolues) |
 | `tests/Feature/Auth/RegistrationTest.php` | Test : inscription désactivée |
 | `tests/Unit/RichTextSanitizerTest.php` | **Nouveau** — tests d'assainissement |
+| `app/Models/{User,Commune,Prefecture,Elu,Media,ContactMessage}.php` | Trait `Auditable` (#9) |
+| `app/Actions/SyncUserRoles.php` | **Nouveau** — synchro des rôles + audit `roles_updated` |
+| `app/Listeners/AuditSettingsChanges.php` | **Nouveau** — audit des réglages du gouverneur |
+| `tests/Feature/AuditTrailTest.php` | **Nouveau** — tests du journal d'audit |
 
 ## Prochaines étapes recommandées
 
 1. Durcissement `.env` avant déploiement : `APP_DEBUG=false`, `APP_ENV=production`, identifiants DB dédiés, `SESSION_SECURE_COOKIE=true` (#7).
 2. Masquer les versions serveur : `expose_php = Off` (php.ini), `server_tokens off` (nginx) (complément #5).
-3. Étendre le journal d'audit, en priorité sur `User`/rôles (#9).
+3. ~~Étendre le journal d'audit, en priorité sur `User`/rôles (#9).~~ Fait. Reste éventuellement : un écran de consultation des audits (lecture seule, super-administrateur).
 4. Parcours navigateur du back-office pour confirmer l'absence de violation CSP (complément #5).
 5. À terme : montée de version de Vite testée pour clore l'avis `esbuild` dev-only (#8).

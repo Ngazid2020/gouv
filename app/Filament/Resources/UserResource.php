@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Actions\SyncUserRoles;
 use App\Filament\Resources\UserResource\Pages;
 use App\Models\User;
 use Filament\Actions\BulkActionGroup;
@@ -116,8 +117,8 @@ class UserResource extends Resource
                             $component->state($record->roles->pluck('name')->toArray());
                         }
                     })
-                    ->saveRelationshipsUsing(function (User $record, array $state) {
-                        $record->syncRoles($state);
+                    ->saveRelationshipsUsing(function (User $record, array $state): void {
+                        app(SyncUserRoles::class)->handle($record, $state);
                     })
                     ->helperText('Un utilisateur sans rôle ne peut pas accéder au back-office.'),
             ]),

@@ -4,9 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use OwenIt\Auditing\Auditable;
+use OwenIt\Auditing\Contracts\Auditable as AuditableContract;
 
-class Elu extends Model
+class Elu extends Model implements AuditableContract
 {
+    use Auditable;
+
     protected $fillable = [
         'commune_id',
         'nom',
