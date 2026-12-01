@@ -159,6 +159,19 @@ Positifs : cookies `http_only=true`, `same_site=lax`, `AuthenticateSession` acti
 - Tests : `tests/Feature/MultiFactorAuthenticationTest.php` (redirection obligatoire, code exigé à la connexion, chiffrement, droits de réinitialisation).
 
 ---
+### 🔴 11 — Nouvelles failles dans les dépendances (décembre 2026)  ✅ Corrigé
+
+**Constat (01/12/2026).** De nouveaux avis ont été publiés depuis août : `composer audit` en signalait **54 sur 18 paquets**, dont `laravel/framework` (1 critique), `filament/*` (1 haute), `symfony/http-foundation`, `symfony/yaml`, `league/commonmark` (1 haute chacun), `symfony/html-sanitizer` (4 avis : bibliothèque utilisée par `RichTextSanitizer`), `livewire/livewire`. Côté npm, 11 failles dans les dépendances de développement (2 critiques, 5 hautes), aucune en production.
+
+**Correctif appliqué.**
+- `composer update` ciblé (sans changement de version majeure) : Laravel 12.62 → 12.74, Filament 4.11.7 → 4.17.3, Livewire 3.8.1 → 3.8.12, Symfony 7.4.x à jour, league/* à jour. Fichiers JS/CSS Filament republiés dans `public/`.
+- `npm audit fix` (sans `--force`).
+- Résultat : **`composer audit` et `npm audit` vierges.** Tests 50/50, build client + SSR OK, parcours du back-office et du site public dans Chrome sans erreur.
+- Paquets abandonnés restants : `dragon-code/contracts`, `dragon-code/support`, `laravel-lang/native-currency-names` (dépendances de développement de `laravel-lang/common`, non chargées en production).
+
+**Recommandation.** Lancer `composer audit` et `npm audit` à chaque déploiement (ou en CI) : cet écart de quatre mois a suffi à faire apparaître une faille critique.
+
+---
 ## Résultats du pentest dynamique (non destructif)
 
 | Test | Avant | Après correctifs |

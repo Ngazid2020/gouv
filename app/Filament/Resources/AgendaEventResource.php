@@ -18,6 +18,9 @@ class AgendaEventResource extends Resource
 {
     protected static ?string $model = AgendaEvent::class;
 
+    /** Pas de majuscule à chaque mot (convention anglaise) : libellés en français. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static \BackedEnum|string|null $navigationIcon = 'heroicon-o-calendar-days';
 
     protected static \UnitEnum|string|null $navigationGroup = 'Contenus';

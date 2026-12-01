@@ -23,6 +23,9 @@ class UserResource extends Resource
 {
     protected static ?string $model = User::class;
 
+    /** Pas de majuscule à chaque mot (convention anglaise) : libellés en français. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static \BackedEnum|string|null $navigationIcon = 'heroicon-o-users';
 
     protected static \UnitEnum|string|null $navigationGroup = 'Administration';

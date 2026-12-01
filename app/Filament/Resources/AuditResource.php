@@ -35,6 +35,9 @@ class AuditResource extends Resource
 {
     protected static ?string $model = Audit::class;
 
+    /** Pas de majuscule à chaque mot (convention anglaise) : libellés en français. */
+    protected static bool $hasTitleCaseModelLabel = false;
+
     protected static \BackedEnum|string|null $navigationIcon = 'heroicon-o-shield-check';
 
     protected static \UnitEnum|string|null $navigationGroup = 'Administration';
