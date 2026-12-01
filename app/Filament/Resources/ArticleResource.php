@@ -102,6 +102,8 @@ class ArticleResource extends Resource
                 Forms\Components\FileUpload::make('media_principal')
                     ->label('Image principale')
                     ->image()
+                    // Liste blanche explicite : exclut le SVG (XSS stocké).
+                    ->acceptedFileTypes(['image/png', 'image/jpeg', 'image/webp'])
                     ->disk('public')
                     ->directory('articles')
                     ->maxSize(10240)

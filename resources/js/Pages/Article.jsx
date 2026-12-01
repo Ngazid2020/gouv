@@ -34,7 +34,7 @@ export default function Article({ article }) {
             <article className="py-14">
                 <div className="wrap max-w-3xl">
                     {/* Header */}
-                    <header className="mb-10">
+                    <header className="mb-10" data-reveal>
                         <div className="flex items-center gap-3 mb-4">
                             {article.type && (
                                 <span className="font-label text-xs uppercase tracking-wider px-3 py-1 rounded-full bg-azur-pale text-bleu font-semibold">
@@ -58,7 +58,7 @@ export default function Article({ article }) {
 
                     {/* Image principale */}
                     {article.media_principal && (
-                        <div className="rounded-[18px] overflow-hidden mb-10">
+                        <div className="rounded-[18px] overflow-hidden mb-10" data-reveal data-delay="1">
                             <img
                                 src={`/storage/${article.media_principal}`}
                                 alt={article.titre}
@@ -70,6 +70,7 @@ export default function Article({ article }) {
                     {/* Contenu */}
                     {article.contenu && (
                         <div
+                            data-reveal data-delay="2"
                             className="prose prose-lg max-w-none text-bleu-nuit/80 leading-relaxed"
                             dangerouslySetInnerHTML={{ __html: article.contenu }}
                         />
@@ -77,7 +78,7 @@ export default function Article({ article }) {
 
                     {/* ── Médias associés ── */}
                     {hasMedias && (
-                        <section className="mt-14 pt-10 border-t border-ligne space-y-10">
+                        <section data-reveal data-delay="3" className="mt-14 pt-10 border-t border-ligne space-y-10">
                             <h2 className="font-serif text-2xl text-bleu-nuit font-semibold">Médias associés</h2>
 
                             {/* Galerie photos / vidéos */}

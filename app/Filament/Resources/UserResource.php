@@ -2,17 +2,21 @@
 
 namespace App\Filament\Resources;
 
+use App\Actions\SyncUserRoles;
 use App\Filament\Resources\UserResource\Pages;
 use App\Models\User;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 use Spatie\Permission\Models\Role;
 
 class UserResource extends Resource
@@ -32,6 +36,44 @@ class UserResource extends Resource
     public static function canAccess(): bool
     {
         return auth()->user()?->hasAnyRole(['super-administrateur', 'administrateur']);
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return static::canManage($record);
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return static::canManage($record);
+    }
+
+    /**
+     * Anti-escalade : un compte qui n'est pas super-administrateur ne peut ni
+     * modifier ni supprimer un compte super-administrateur (sinon un
+     * administrateur pourrait réinitialiser le mot de passe d'un super-admin
+     * et prendre le contrôle du compte).
+     */
+    protected static function canManage(Model $record): bool
+    {
+        if (auth()->user()?->hasRole('super-administrateur')) {
+            return true;
+        }
+
+        return ! $record->hasRole('super-administrateur');
+    }
+
+    /**
+     * Seul un super-administrateur peut réinitialiser la 2FA d'un autre compte
+     * (jamais la sienne : il passe par sa page profil).
+     */
+    public static function canResetMultiFactor(User $record): bool
+    {
+        $current = auth()->user();
+
+        return $current?->hasRole('super-administrateur')
+            && $current->isNot($record)
+            && filled($record->getAppAuthenticationSecret());
     }
 
     public static function form(Schema $schema): Schema
@@ -90,8 +132,8 @@ class UserResource extends Resource
                             $component->state($record->roles->pluck('name')->toArray());
                         }
                     })
-                    ->saveRelationshipsUsing(function (User $record, array $state) {
-                        $record->syncRoles($state);
+                    ->saveRelationshipsUsing(function (User $record, array $state): void {
+                        app(SyncUserRoles::class)->handle($record, $state);
                     })
                     ->helperText('Un utilisateur sans rôle ne peut pas accéder au back-office.'),
             ]),
@@ -138,15 +180,39 @@ class UserResource extends Resource
             ])
             ->actions([
                 EditAction::make(),
+                Action::make('reinitialiser_2fa')
+                    ->label('Réinitialiser la 2FA')
+                    ->icon('heroicon-o-shield-exclamation')
+                    ->color('danger')
+                    ->requiresConfirmation()
+                    ->modalDescription("Le compte devra configurer à nouveau la double authentification à sa prochaine connexion. À n'utiliser qu'après vérification de l'identité de la personne (téléphone perdu, codes de secours épuisés).")
+                    ->visible(fn (User $record): bool => static::canResetMultiFactor($record))
+                    ->action(function (User $record): void {
+                        abort_unless(static::canResetMultiFactor($record), 403);
+
+                        $record->forceFill([
+                            'app_authentication_secret' => null,
+                            'app_authentication_recovery_codes' => null,
+                        ])->save();
+
+                        Notification::make()->title('Double authentification réinitialisée')->success()->send();
+                    }),
             ])
             ->bulkActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make()
                         ->using(function (array $ids): void {
-                            $currentId = auth()->id();
+                            $current = auth()->user();
                             User::whereIn('id', $ids)
-                                ->where('id', '!=', $currentId)
-                                ->each(fn (User $u) => $u->delete());
+                                ->where('id', '!=', $current->id)
+                                ->get()
+                                ->each(function (User $u) use ($current): void {
+                                    // Ne jamais supprimer un super-admin via un compte non super-admin.
+                                    if (! $current->hasRole('super-administrateur') && $u->hasRole('super-administrateur')) {
+                                        return;
+                                    }
+                                    $u->delete();
+                                });
                         }),
                 ]),
             ])

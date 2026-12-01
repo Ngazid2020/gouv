@@ -107,7 +107,9 @@ return [
     |
     */
 
-    'empty_values' => true,
+    // false : pas d'entrée vide quand seuls des champs exclus changent
+    // (remember_token à la déconnexion, codes 2FA effacés…).
+    'empty_values' => false,
     'allowed_empty_values' => [
         'retrieved',
     ],
