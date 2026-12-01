@@ -5,10 +5,12 @@ namespace App\Filament\Resources;
 use App\Actions\SyncUserRoles;
 use App\Filament\Resources\UserResource\Pages;
 use App\Models\User;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -59,6 +61,19 @@ class UserResource extends Resource
         }
 
         return ! $record->hasRole('super-administrateur');
+    }
+
+    /**
+     * Seul un super-administrateur peut réinitialiser la 2FA d'un autre compte
+     * (jamais la sienne : il passe par sa page profil).
+     */
+    public static function canResetMultiFactor(User $record): bool
+    {
+        $current = auth()->user();
+
+        return $current?->hasRole('super-administrateur')
+            && $current->isNot($record)
+            && filled($record->getAppAuthenticationSecret());
     }
 
     public static function form(Schema $schema): Schema
@@ -165,6 +180,23 @@ class UserResource extends Resource
             ])
             ->actions([
                 EditAction::make(),
+                Action::make('reinitialiser_2fa')
+                    ->label('Réinitialiser la 2FA')
+                    ->icon('heroicon-o-shield-exclamation')
+                    ->color('danger')
+                    ->requiresConfirmation()
+                    ->modalDescription("Le compte devra configurer à nouveau la double authentification à sa prochaine connexion. À n'utiliser qu'après vérification de l'identité de la personne (téléphone perdu, codes de secours épuisés).")
+                    ->visible(fn (User $record): bool => static::canResetMultiFactor($record))
+                    ->action(function (User $record): void {
+                        abort_unless(static::canResetMultiFactor($record), 403);
+
+                        $record->forceFill([
+                            'app_authentication_secret' => null,
+                            'app_authentication_recovery_codes' => null,
+                        ])->save();
+
+                        Notification::make()->title('Double authentification réinitialisée')->success()->send();
+                    }),
             ])
             ->bulkActions([
                 BulkActionGroup::make([

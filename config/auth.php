@@ -114,4 +114,16 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Double authentification du back-office
+    |--------------------------------------------------------------------------
+    |
+    | Si vrai, tout compte doit configurer la 2FA (application TOTP) avant
+    | d'accéder à /admin. À laisser activé en production.
+    |
+    */
+
+    'admin_mfa_required' => (bool) env('ADMIN_MFA_REQUIRED', true),
+
 ];

@@ -60,6 +60,8 @@ class SecurityHeaders
             "img-src 'self' data: blob: https:",
             "media-src 'self' https:",
             "connect-src 'self'",
+            // Lecteurs vidéo intégrés de la médiathèque (cf. MediathequeTabs.jsx : getEmbedUrl).
+            "frame-src 'self' https://www.youtube-nocookie.com https://player.vimeo.com",
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'",

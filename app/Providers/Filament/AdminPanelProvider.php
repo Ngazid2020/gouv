@@ -2,6 +2,9 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\AvatarProviders\InitialsAvatarProvider;
+use App\Filament\Pages\Auth\Login;
+use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -29,19 +32,36 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login(\App\Filament\Pages\Auth\Login::class)
+            ->login(Login::class)
+
+            /* ── Double authentification (TOTP) ─────── */
+            // Page profil : activation de la 2FA, codes de secours, mot de passe.
+            ->profile(isSimple: false)
+            ->multiFactorAuthentication(
+                [
+                    AppAuthentication::make()
+                        ->brandName('Gouvernorat de Ngazidja')
+                        ->recoverable()
+                        ->regenerableRecoveryCodes(),
+                ],
+                // Obligatoire pour tout accès au back-office (désactivable via ADMIN_MFA_REQUIRED).
+                // Lu à l'enregistrement des routes : relancer `php artisan route:cache` /
+                // `optimize` après changement de la variable.
+                isRequired: (bool) config('auth.admin_mfa_required', true),
+            )
 
             /* ── Identité visuelle ─────────────────── */
             ->brandName('Gouvernorat de Ngazidja')
             ->brandLogo(fn () => view('filament.logo'))
             ->brandLogoHeight('4.5rem')
+            ->defaultAvatarProvider(InitialsAvatarProvider::class)
 
             /* ── Palette institutionnelle ──────────── */
             ->colors([
                 'primary' => Color::hex('#08457E'),
-                'gray'    => Color::Slate,
-                'danger'  => Color::Red,
-                'info'    => Color::Sky,
+                'gray' => Color::Slate,
+                'danger' => Color::Red,
+                'info' => Color::Sky,
                 'success' => Color::Emerald,
                 'warning' => Color::Amber,
             ])

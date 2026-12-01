@@ -44,6 +44,15 @@ class AuditTrailTest extends TestCase
         $this->assertArrayNotHasKey('password', $updated->new_values);
     }
 
+    public function test_changes_to_excluded_fields_only_leave_no_empty_entry(): void
+    {
+        $user = User::factory()->create();
+        $user->forceFill(['remember_token' => 'nouveau-jeton'])->save();
+        $user->forceFill(['app_authentication_recovery_codes' => null])->save();
+
+        $this->assertSame(0, Audit::where('auditable_type', User::class)->where('event', 'updated')->count());
+    }
+
     public function test_role_changes_are_audited_with_before_and_after(): void
     {
         $admin = User::factory()->create();

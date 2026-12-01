@@ -149,6 +149,16 @@ Positifs : cookies `http_only=true`, `same_site=lax`, `AuthenticateSession` acti
 
 ---
 
+### 🟢 10 — Double authentification du back-office  ✅ Ajouté (phase 5 du plan)
+
+- 2FA par application TOTP (Google Authenticator, Authy, etc.) via le module natif de Filament 4 (`AppAuthentication`), avec codes de secours régénérables.
+- **Obligatoire** pour tout compte accédant à `/admin` : sans 2FA configurée, toute page redirige vers `/admin/multi-factor-authentication/set-up`. Réglage : `ADMIN_MFA_REQUIRED` (défaut `true`), lu à l'enregistrement des routes : relancer `php artisan optimize` après changement.
+- Secret et codes de secours **chiffrés** en base (casts `encrypted`), masqués à la sérialisation, **jamais écrits dans le journal d'audit** : seul l'état « activée / désactivée » y figure.
+- Réinitialisation par un super-administrateur (action « Réinitialiser la 2FA » dans Utilisateurs, avec confirmation), jamais sur son propre compte ; tracée dans le journal.
+- Page profil Filament (`/admin/profile`) : gestion de la 2FA et du mot de passe.
+- Tests : `tests/Feature/MultiFactorAuthenticationTest.php` (redirection obligatoire, code exigé à la connexion, chiffrement, droits de réinitialisation).
+
+---
 ## Résultats du pentest dynamique (non destructif)
 
 | Test | Avant | Après correctifs |
@@ -204,6 +214,6 @@ Suite de tests : **30 tests / 72 assertions — 100 % au vert** après tous les 
 
 1. Durcissement `.env` avant déploiement : `APP_DEBUG=false`, `APP_ENV=production`, identifiants DB dédiés, `SESSION_SECURE_COOKIE=true` (#7).
 2. Masquer les versions serveur : `expose_php = Off` (php.ini), `server_tokens off` (nginx) (complément #5).
-3. ~~Étendre le journal d'audit, en priorité sur `User`/rôles (#9).~~ Fait. Reste éventuellement : un écran de consultation des audits (lecture seule, super-administrateur).
-4. Parcours navigateur du back-office pour confirmer l'absence de violation CSP (complément #5).
+3. ~~Étendre le journal d'audit, en priorité sur `User`/rôles (#9).~~ Fait, avec un écran de consultation en lecture seule réservé au super-administrateur (`AuditResource`, menu Administration > Journal d'audit).
+4. ~~Contrôle CSP du back-office (complément #5).~~ Fait par analyse serveur des 17 pages `/admin` (connecté en super-admin) : aucune ressource bloquée. **Correctif** : ajout de `frame-src` (YouTube nocookie, Vimeo), sans quoi les vidéos de la médiathèque publique étaient bloquées ; test `SecurityHeadersTest`. Avatar `ui-avatars.com` (requête tierce à chaque page) remplacé par `App\Filament\AvatarProviders\InitialsAvatarProvider` (SVG local). Reste : vérification visuelle dans un navigateur (éditeur riche, upload).
 5. À terme : montée de version de Vite testée pour clore l'avis `esbuild` dev-only (#8).
